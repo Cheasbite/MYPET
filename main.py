@@ -81,6 +81,25 @@ ___  ____   _______ _____ _____
             print("Select Record's Frequency")
             frequency = selector.arrow_selector(default_frequency)
             if frequency == "Custom Frequency":
+                while True:
+                    start_date = input("Enter Record's Start Date (YYYY-MM-DD):")
+                    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start_date):
+                        colors.cprint("Enter a valid date in YYYY-MM-DD format!", "RED")
+                        continue
+
+                    try:
+                        started_date = date.fromisoformat(start_date)
+                    except ValueError:
+                        colors.cprint("Enter a valid date in YYYY-MM-DD format!", "RED")
+                        continue
+
+                    if started_date > today:
+                        colors.cprint("Start date cannot be in the future!", "RED")
+                        continue
+                    break
+
+                elapsed_days = (today - started_date).days
+                print(f"Time since the start date: {elapsed_days} days.")
 
                 while True:
                     try:   
@@ -101,6 +120,8 @@ ___  ____   _______ _____ _____
                             
                     except ValueError:
                         colors.cprint("Enter a valid date!", "RED")
+                    except AssertionError as e:
+                        colors.cprint(f"{e}", "RED")
                     except Exception as e:
                         colors.cprint(f"Error, {e}", "RED")
         
