@@ -28,10 +28,10 @@ python3 -m main
 ```
 
 ## Features:
-- [ ] Add Record
-- [ ] Search Records
+- [x] Add Record
+- [x] Search Records
 - [x] Summarize Records
-- [ ] Delete Records
+- [x] Delete Records
 
 ## Contributions:
 - SUN CHANMENGLY
