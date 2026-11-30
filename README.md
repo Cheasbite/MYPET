@@ -22,6 +22,11 @@ git clone https://github.com/Cheasbite/MYPET
 cd MYPET
 ```
 
+Install Dependencies:
+```sh
+pip install requests
+```
+
 Run the code (Recommended)
 ```sh
 python3 -m main
