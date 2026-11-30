@@ -447,4 +447,6 @@ def nothing_typed():
 
 def wait_for_enter():
     """Pause, so the screen isn't cleared before the user has read it."""
-    input("Press Enter to continue...")
+    getKey = input(f"Continue? ({colors.COLORS["GREEN"]}Y{colors.COLORS["RESET"]}/n): ")
+    if getKey and getKey.lower()[0] == 'n': exit(0)
+

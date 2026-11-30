@@ -1,7 +1,5 @@
 # This is where our main program will be that wrap the entire system
 # Basically it's the central hub to run the entire system
-
-
 from app import checkdb, checkAI
 from app.types import *
 from util import colors, selector, clear
@@ -9,13 +7,13 @@ from datetime import date
 from app.funcs.summarize import basic_summary, summary_with_AI
 from app.funcs.search import search_menu
 from app.funcs.delete import delete_menu
-import re 
+import re
 import sqlite3
 
 # run this once on run
 checkdb.check_db_exists()
 
-# Does AI exist? (Local model only for now)
+# Does AI exist? (Local model and Gemini only for now)
 AI_EXIST = bool(checkAI.check_AI_exist())
 
 # get the current date
@@ -55,32 +53,30 @@ ___  ____   _______ _____ _____
         #add record
         if step1 == step1_statements[0]:
             clear.clear()
-            
+
             name = ""
             while True:
-                name = input("Enter Record's Name:")
-                if name.isalpha() and len(name) > 0:
-                    break
-                
+                name = input("Enter Record's Name: ")
+                if name.isalpha() and len(name) > 0: break
+
                 colors.cprint("Name must be a non-empty string containing only letters!", "RED")
-        
+
             default_types = ["Grocery", "Utility", "Subscription", "Custom Type"]
             print("Select Record's Type")
-            
+
             types = selector.arrow_selector(default_types)
-            
+
             if types == "Custom Type":
                 while True:
-                    types = input("Enter Record's Type:")
-                    if types.isalpha() and len(types) > 0:
-                        break
-                    
+                    types = input("Enter Record's Type: ")
+                    if types.isalpha() and len(types) > 0: break
+
                     colors.cprint("Type must be a non-empty string containing only letters!", "RED")
-                
+
             expense = 0
             while True:
-                try: 
-                    expense = float(input("Enter Record's Expense:"))
+                try:
+                    expense = float(input("Enter Record's Expense: "))
                     if expense < 0:
                         raise AssertionError
                     break
@@ -90,14 +86,14 @@ ___  ____   _______ _____ _____
                     colors.cprint("Expense cannot be less than 0!", "RED")
                 except Exception as e:
                     colors.cprint("Error", "RED")
-                    
-            default_frequency = ["Daily", "Weekly", "Monthly", "Custom Frequency"]        
+
+            default_frequency = ["Daily", "Weekly", "Monthly", "Custom Frequency"]
             print("Select Record's Frequency")
             frequency = selector.arrow_selector(default_frequency)
             started_date = None
             if frequency == "Custom Frequency":
                 while True:
-                    start_date = input("Enter Record's Start Date (YYYY-MM-DD):")
+                    start_date = input("Enter Record's Start Date (YYYY-MM-DD): ")
                     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start_date):
                         colors.cprint("Enter a valid date in YYYY-MM-DD format!", "RED")
                         continue
@@ -117,21 +113,23 @@ ___  ____   _______ _____ _____
                 print(f"Time since the start date: {elapsed_days} days.")
 
                 while True:
-                    try:   
-                        frequency = input("Enter Record's Frequency (integer [d or w]):")
+                    try:
+                        frequency = input("Enter Record's Frequency (integer [d or w]): ")
                         if frequency == "": raise AssertionError("Frequency cannot be empty!")
-                    
+
                         match = re.findall(r"(\d+)\s*([A-Za-z])?", frequency)
                         if not match: raise AssertionError("Please enter a valid frequency (e.g. 2 d, 3 w)!")
                         fmatch = match[0]
                         number, day= fmatch[0], fmatch[1]
                         if number == "0": raise AssertionError("Frequency cannot be 0!")
                         if day not in ["d", "w", ""]: raise AssertionError("Please enter a valid frequency (e.g. 2 d, 3 w)!")
-                        
+
                         if day == "w" :
-                            frequency = number + " week"
+                            if number == "1": frequency = "Weekly"
+                            else: frequency = number + " Weeks"
                         if day in ["d", ""]:
-                            frequency = number + " day"
+                            if number == "1": frequency = "Daily"
+                            else: frequency = number + " Days"
                         break
 
                     except ValueError:
@@ -154,7 +152,8 @@ ___  ____   _______ _____ _____
                 )
                 con.commit()
                 colors.cprint("Record added successfully!", "GREEN")
-                input("Press Enter to continue...")
+                getKey = input(f"Continue? ({colors.COLORS["GREEN"]}Y{colors.COLORS["RESET"]}/n): ")
+                if getKey and getKey.lower()[0] == 'n': exit(0)
             except sqlite3.Error as e:
                 if con is not None:
                     con.rollback()
