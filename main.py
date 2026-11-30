@@ -194,7 +194,11 @@ ___  ____   _______ _____ _____
                 print("A model provider was detected. You can choose to use them.")
                 providers = [p.capitalize() for p in checkAI.check_AI_exist()]
 
-                get_summary_opt = selector.arrow_selector([*providers, "Basic Summary"])
+                get_summary_opt = selector.arrow_selector([*providers, "Basic Summary", "Back"])
+
+                if get_summary_opt == "Back":
+                    clear.clear()
+                    continue
 
                 if get_summary_opt != "Basic Summary":
                     s = summary_with_AI(get_summary_opt)

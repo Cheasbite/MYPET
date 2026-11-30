@@ -52,13 +52,13 @@ def __get_key_pressed():
     if sys.platform == 'win32':
         import msvcrt # for window support
         ch = msvcrt.getch()
-        
+
         if ch in (b'\x00', b'\xe0'):
              ch1 = msvcrt.getch()
 
              if ch1 == b'H': return "UP"
              if ch1 == b'P': return "DOWN"
-        
+
         if ch == b'\r': return "ENTER"
 
         # best guess to capture CTRL+C in window

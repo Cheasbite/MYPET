@@ -222,10 +222,10 @@ def read_custom_frequency(text):
     Check if the text is a custom frequency like the ones Add Record can save.
     If yes, return it written exactly like Add Record saves it. If not, return None.
 
-        "3d"      becomes  "3 day"
-        "4 w"     becomes  "4 week"
-        "2 weeks" becomes  "2 week"
-        "5"       becomes  "5 day"     (just a number means days, same as in Add Record)
+        "3d"      becomes  "3 Days"
+        "4 w"     becomes  "4 Weeks"
+        "2 weeks" becomes  "2 Weeks"
+        "5"       becomes  "5 Days"     (just a number means days, same as in Add Record)
         "weekly"  becomes  None        (it is a word, so it is not a custom frequency)
 
     re.fullmatch checks the WHOLE text against a pattern:
@@ -242,9 +242,9 @@ def read_custom_frequency(text):
     unit = match.group(2)
 
     if unit is not None and unit.startswith("w"):
-        return number + " week"
+        return number + " Weeks"
 
-    return number + " day"
+    return number + " Days"
 
 
 def run_query(where_part, values):
