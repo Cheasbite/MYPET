@@ -1,6 +1,6 @@
 # This is where our main program will be that wrap the entire system
 # Basically it's the central hub to run the entire system
-from sqlite3 import enable_callback_tracebacks
+
 
 from app import checkdb, checkAI
 from app.types import *
@@ -8,6 +8,7 @@ from util import colors, selector, clear
 from datetime import date
 from app.funcs.summarize import basic_summary, summary_with_AI
 import re 
+import sqlite3
 
 # run this once on run
 checkdb.check_db_exists()
@@ -52,16 +53,27 @@ ___  ____   _______ _____ _____
         #add record
         if step1 == step1_statements[0]:
             clear.clear()
-
-            name = input("Enter Record's Name:")
             
+            name = ""
+            while True:
+                name = input("Enter Record's Name:")
+                if name.isalpha() and len(name) > 0:
+                    break
+                
+                colors.cprint("Name must be a non-empty string containing only letters!", "RED")
+        
             default_types = ["Grocery", "Utility", "Subscription", "Custom Type"]
             print("Select Record's Type")
             
             types = selector.arrow_selector(default_types)
             
             if types == "Custom Type":
-                types = input("Enter Record's Type:")
+                while True:
+                    types = input("Enter Record's Type:")
+                    if types.isalpha() and len(types) > 0:
+                        break
+                    
+                    colors.cprint("Type must be a non-empty string containing only letters!", "RED")
                 
             expense = 0
             while True:
@@ -80,6 +92,7 @@ ___  ____   _______ _____ _____
             default_frequency = ["Daily", "Weekly", "Monthly", "Custom Frequency"]        
             print("Select Record's Frequency")
             frequency = selector.arrow_selector(default_frequency)
+            started_date = None
             if frequency == "Custom Frequency":
                 while True:
                     start_date = input("Enter Record's Start Date (YYYY-MM-DD):")
@@ -117,14 +130,37 @@ ___  ____   _______ _____ _____
                             frequency = number + " week"
                         if day in ["d", ""]:
                             frequency = number + " day"
-                            
+                        break
+
                     except ValueError:
                         colors.cprint("Enter a valid date!", "RED")
                     except AssertionError as e:
                         colors.cprint(f"{e}", "RED")
                     except Exception as e:
                         colors.cprint(f"Error, {e}", "RED")
-        
+
+            started_at = (started_date or today).strftime("%Y-%m-%d 00:00:00")
+            con = None
+            try:
+                con = sqlite3.connect(checkdb.record_db_dir)
+                con.execute(
+                    """
+                    INSERT INTO Records (name, type, expense, frequency, started_at)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (name, types, expense, frequency, started_at),
+                )
+                con.commit()
+                colors.cprint("Record added successfully!", "GREEN")
+                input("Press Enter to continue...")
+            except sqlite3.Error as e:
+                if con is not None:
+                    con.rollback()
+                colors.cprint(f"Error while saving record: {e}", "RED")
+            finally:
+                if con is not None:
+                    con.close()
+
         # SUMMARY
         if step1 == step1_statements[2]:
             clear.clear()

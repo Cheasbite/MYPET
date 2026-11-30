@@ -28,7 +28,7 @@ python3 -m main
 ```
 
 ## Features:
-- [ ] Add Record
+- [x] Add Record
 - [ ] Search Records
 - [x] Summarize Records
 - [ ] Delete Records
