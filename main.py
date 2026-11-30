@@ -7,6 +7,8 @@ from app.types import *
 from util import colors, selector, clear
 from datetime import date
 from app.funcs.summarize import basic_summary, summary_with_AI
+from app.funcs.search import search_menu
+from app.funcs.delete import delete_menu
 import re 
 import sqlite3
 
@@ -160,6 +162,26 @@ ___  ____   _______ _____ _____
             finally:
                 if con is not None:
                     con.close()
+
+        # SEARCH
+        if step1 == step1_statements[1]:
+            clear.clear()
+
+            if not db_has_value:
+                colors.cprint("Nothing to search!", "RED")
+                continue
+
+            search_menu()
+
+        # DELETE
+        if step1 == step1_statements[3]:
+            clear.clear()
+
+            if not db_has_value:
+                colors.cprint("Nothing to delete!", "RED")
+                continue
+
+            delete_menu()
 
         # SUMMARY
         if step1 == step1_statements[2]:

@@ -29,9 +29,9 @@ python3 -m main
 
 ## Features:
 - [x] Add Record
-- [ ] Search Records
+- [x] Search Records
 - [x] Summarize Records
-- [ ] Delete Records
+- [x] Delete Records
 
 ## Contributions:
 - SUN CHANMENGLY
