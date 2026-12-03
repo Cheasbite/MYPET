@@ -1,3 +1,21 @@
+"""
+=================================
+    list_record.py
+================================
+
+    This is tool use for the AI.
+    This allow the AI to execute its own SQL query.
+
+    NOTE:
+        Any attempts to write the database will be blocked automatically!
+        This incident shall be reported.
+
+    Functions:
+        - custom_search_records: search the database given the query
+
+    Returns:
+        - list[tuple | Unknown]
+"""
 from ..checkdb import db_ro_mode
 import sqlite3
 

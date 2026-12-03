@@ -1,3 +1,20 @@
+"""
+=================================
+    main.py
+================================
+
+    The central that runs the entire program.
+    It stitches all the functions from other file and run it here.
+
+    Note:
+        Your LSP may complains about errors.
+        Ignore them, the program works fine without issues.
+
+        Just remember to run it as:
+        ```sh
+        python3 -m main
+        ```
+"""
 # This is where our main program will be that wrap the entire system
 # Basically it's the central hub to run the entire system
 from app import checkdb, checkAI

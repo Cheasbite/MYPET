@@ -1,3 +1,19 @@
+"""
+=================================
+    calculate.py
+================================
+
+    This is tool use for the AI.
+    It calculates all the payment and return a dict where the AI can understand.
+    It shall account for intervals correctly between dates.
+
+    Functions:
+        - payment_per_month_for_service -> calculates only that payment in the given month
+        - payment_for_month -> calculates all payment from the given month
+
+    Returns:
+        - dict (refer to __formatter)
+"""
 from datetime import date, timedelta, datetime
 import sqlite3
 from ..checkdb import db_ro_mode

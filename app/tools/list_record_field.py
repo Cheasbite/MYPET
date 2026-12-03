@@ -1,3 +1,19 @@
+"""
+=================================
+    list_record.py
+================================
+
+    This is tool use for the AI.
+    This allow the AI to list records from the database.
+
+    Class.Functions:
+        - list_unique_frequency -> Returns all unique frequency
+        - list_unique_types -> Returns all unique types
+        - list_record_field -> Returns all the fields that exist in the database
+
+    Returns:
+        - list[dict]
+"""
 from ..checkdb import db_ro_mode
 import sqlite3
 
