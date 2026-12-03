@@ -1,7 +1,6 @@
 # This is where our main program will be that wrap the entire system
 # Basically it's the central hub to run the entire system
 from app import checkdb, checkAI
-from app.types import *
 from util import colors, selector, clear
 from datetime import date
 from app.funcs.summarize import basic_summary, summary_with_AI
@@ -19,7 +18,7 @@ AI_EXIST = bool(checkAI.check_AI_exist())
 # get the current date
 today = date.today()
 
-step1_statements = [
+step_statements = [
     "Add a new record",
     "Search records",
     "Summarize your records",
@@ -49,11 +48,12 @@ ___  ____   _______ _____ _____
         colors.cprint("arrow key", "YELLOW")
 
         # The first step:
-        step1 = selector.arrow_selector(step1_statements)
+        step = selector.arrow_selector(step_statements)
         #add record
-        if step1 == step1_statements[0]:
+        if step == step_statements[0]:
             clear.clear()
 
+            # name of the record
             name = ""
             while True:
                 name = input("Enter Record's Name: ")
@@ -64,6 +64,7 @@ ___  ____   _______ _____ _____
             default_types = ["Grocery", "Utility", "Subscription", "Custom Type"]
             print("Select Record's Type")
 
+            # The type of the record
             types = selector.arrow_selector(default_types)
 
             if types == "Custom Type":
@@ -73,6 +74,7 @@ ___  ____   _______ _____ _____
 
                     colors.cprint("Type must be a non-empty string containing only letters!", "RED")
 
+            # How much it costs
             expense = 0
             while True:
                 try:
@@ -87,31 +89,12 @@ ___  ____   _______ _____ _____
                 except Exception as e:
                     colors.cprint("Error", "RED")
 
+            # How many times you have to pay
             default_frequency = ["Daily", "Weekly", "Monthly", "Custom Frequency"]
             print("Select Record's Frequency")
             frequency = selector.arrow_selector(default_frequency)
             started_date = None
             if frequency == "Custom Frequency":
-                while True:
-                    start_date = input("Enter Record's Start Date (YYYY-MM-DD): ")
-                    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start_date):
-                        colors.cprint("Enter a valid date in YYYY-MM-DD format!", "RED")
-                        continue
-
-                    try:
-                        started_date = date.fromisoformat(start_date)
-                    except ValueError:
-                        colors.cprint("Enter a valid date in YYYY-MM-DD format!", "RED")
-                        continue
-
-                    if started_date > today:
-                        colors.cprint("Start date cannot be in the future!", "RED")
-                        continue
-                    break
-
-                elapsed_days = (today - started_date).days
-                print(f"Time since the start date: {elapsed_days} days.")
-
                 while True:
                     try:
                         frequency = input("Enter Record's Frequency (integer [d or w]): ")
@@ -139,6 +122,27 @@ ___  ____   _______ _____ _____
                     except Exception as e:
                         colors.cprint(f"Error, {e}", "RED")
 
+            # When did the record starts
+            while True:
+                start_date = input("Enter Record's Start Date (YYYY-MM-DD): ")
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start_date):
+                    colors.cprint("Enter a valid date in YYYY-MM-DD format!", "RED")
+                    continue
+
+                try:
+                    started_date = date.fromisoformat(start_date)
+                except ValueError:
+                    colors.cprint("Enter a valid date in YYYY-MM-DD format!", "RED")
+                    continue
+
+                if started_date > today:
+                    colors.cprint("Start date cannot be in the future!", "RED")
+                    continue
+                break
+
+            elapsed_days = (today - started_date).days
+            print(f"Time since the start date: {elapsed_days} days.")
+
             started_at = (started_date or today).strftime("%Y-%m-%d 00:00:00")
             con = None
             try:
@@ -163,7 +167,7 @@ ___  ____   _______ _____ _____
                     con.close()
 
         # SEARCH
-        if step1 == step1_statements[1]:
+        if step == step_statements[1]:
             clear.clear()
 
             if not db_has_value:
@@ -173,7 +177,7 @@ ___  ____   _______ _____ _____
             search_menu()
 
         # DELETE
-        if step1 == step1_statements[3]:
+        if step == step_statements[3]:
             clear.clear()
 
             if not db_has_value:
@@ -183,7 +187,7 @@ ___  ____   _______ _____ _____
             delete_menu()
 
         # SUMMARY
-        if step1 == step1_statements[2]:
+        if step == step_statements[2]:
             clear.clear()
 
             if not db_has_value:
@@ -210,7 +214,7 @@ ___  ____   _______ _____ _____
 
             else: basic_summary(today=today)
 
-        if step1 == "Exit": exit(0)
+        if step == "Exit": exit(0)
 
         clear.clear()
 
